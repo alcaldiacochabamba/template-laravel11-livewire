@@ -6,6 +6,7 @@ use App\Http\Controllers\InfoUserController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ResetController;
 use App\Http\Controllers\SessionsController;
+use App\Http\Controllers\PublicidadController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
@@ -25,10 +26,11 @@ use Illuminate\Support\Facades\Route;
 Route::group(['middleware' => 'auth'], function () {
 
     Route::get('/', [HomeController::class, 'home']);
-	Route::get('dashboard', function () {
-		return view('dashboard');
-	})->name('dashboard');
-
+	Route::get('dashboard', function () {return view('dashboard');})->name('dashboard');
+	Route::get('/tables', [PublicidadController::class, 'index'])->name('table');
+	Route::post('/detalle-deuda',[PublicidadController::class, 'detalledeuda'])->name('detalle_deuda');
+	Route::post('/datos-sitio',[PublicidadController::class, 'datossitio'])->name('datos_sitio');
+	Route::post('/pagos-sitio',[PublicidadController::class, 'pagossitio'])->name('pagos_sitio');
 	Route::get('billing', function () {
 		return view('billing');
 	})->name('billing');
@@ -45,9 +47,6 @@ Route::group(['middleware' => 'auth'], function () {
 		return view('laravel-examples/user-management');
 	})->name('user-management');
 
-	Route::get('tables', function () {
-		return view('tables');
-	})->name('tables');
 
     Route::get('virtual-reality', function () {
 		return view('virtual-reality');
@@ -86,3 +85,4 @@ Route::group(['middleware' => 'guest'], function () {
 Route::get('/login', function () {
     return view('session/login-session');
 })->name('login');
+
