@@ -7,6 +7,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ResetController;
 use App\Http\Controllers\SessionsController;
 use App\Http\Controllers\PublicidadController;
+use App\Http\Controllers\SitioController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +29,11 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/', [HomeController::class, 'home']);
 	Route::get('dashboard', function () {return view('dashboard');})->name('dashboard');
 	Route::get('/tables', [PublicidadController::class, 'index'])->name('table');
+	//Route::get('/sitios', [SitioController::class, 'index'])->name('sitios');
+	Route::resource('/sitios', SitioController::class);
+	Route::post('/sitios/editar', [SitioController::class, 'editar'])->name('sitios.editar');
+
+	
 	Route::post('/detalle-deuda',[PublicidadController::class, 'detalledeuda'])->name('detalle_deuda');
 	Route::post('/datos-sitio',[PublicidadController::class, 'datossitio'])->name('datos_sitio');
 	Route::post('/pagos-sitio',[PublicidadController::class, 'pagossitio'])->name('pagos_sitio');
